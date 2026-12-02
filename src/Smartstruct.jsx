@@ -17,7 +17,6 @@ import HERO_IMAGE from "./assets/hero-3.png";
 import pmoLifecycle from "./assets/pmo-lifecycle.png";
 import missionVisionValues from "./assets/mission-vision-values.png";
 import projectWorkflow from "./assets/project-workflow.png";
-import blueprintLineart from "./assets/blueprint-lineart.png";
 import buildingFacade from "./assets/building-facade.png";
 import floorplanBlueprint from "./assets/floorplan-blueprint.png";
 import wireframeHouse from "./assets/wireframe-house.png";
@@ -540,6 +539,33 @@ body {
   }
   .ss-menu-trigger:hover .ss-menu-trigger-icon { border-color: ${COLORS.cyan}; }
 
+    /* ── Desktop inline nav links / mobile menu icon ── */
+  .ss-nav-links {
+    display: none; align-items: center; gap: 2.25rem;
+    padding-right: 2rem; pointer-events: auto;
+  }
+  .ss-nav-item {
+    position: relative; padding: 0.5rem 0; text-decoration: none;
+    font-family: ${FONTS.mono}; font-size: 0.6875rem; font-weight: 500;
+    letter-spacing: 0.14em; text-transform: uppercase; color: ${COLORS.graphite};
+    transition: color 0.2s ease;
+  }
+  .ss-nav-item::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: 0.1rem; height: 2px;
+    background: ${COLORS.cyan}; transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s ${easeSmooth};
+  }
+  .ss-nav-item:hover, .ss-nav-item.is-active { color: ${COLORS.cyanDim}; }
+  .ss-nav-item:hover::after, .ss-nav-item.is-active::after { transform: scaleX(1); }
+  .ss-nav-cta:hover { background: ${COLORS.graphite}; color: #fff; }
+
+  @media (min-width: 901px) {
+    .ss-nav-links { display: flex; }
+    .ss-menu-trigger { display: none !important; }
+  }
+  @media (max-width: 900px) {
+    .ss-nav-links { display: none !important; }
+  }
   /* ── Full-screen expanding mega-menu (Rolls-Royce style) ── */
   .ss-megamenu {
     position: fixed; inset: 0; z-index: 10002;
@@ -1321,25 +1347,7 @@ const LinkedinIcon = ({
     <circle cx="4" cy="4" r="2" />
   </svg>
 );
-function useReveal() {
-  const ref = useRef(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          el.classList.add("is-in");
-          io.unobserve(el);
-        }
-      },
-      { threshold: 0.15 },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-  return ref;
-}
+
 // Full-bleed visual for each service slide (cutouts sit on a brand gradient instead of being cropped)
 const SERVICE_SLIDES = {
   "SS-01": { src: foundationImg, cutout: true, tint: "linear-gradient(135deg,#0b6b3a 0%,#0d8f6a 55%,#f4761f 140%)" },
@@ -1629,9 +1637,6 @@ export default function SmartStructSite() {
   const navBarRef = useRef(null);
   const itemRefs = useRef([]);
   const [cookieModalOpen, setCookieModalOpen] = useState(false);
-  const processReveal = useReveal();
-  const lifecycleReveal = useReveal();
-  const aboutReveal = useReveal();
   const [cookiePrefs, setCookiePrefs] = useState(() => {
     if (typeof window !== "undefined") {
       const saved = localStorage.getItem("ss-cookie-prefs");
@@ -1665,7 +1670,12 @@ export default function SmartStructSite() {
       document.body.style.overflow = "";
     };
   }, [overlayCategory, menuOpen]);
-
+useEffect(() => {
+  const mq = window.matchMedia("(min-width: 901px)");
+  const onChange = (e) => e.matches && setMenuOpen(false);
+  mq.addEventListener("change", onChange);
+  return () => mq.removeEventListener("change", onChange);
+}, []);
   useEffect(() => {
     const id = setInterval(
       () => setHeroSlide((i) => (i + 1) % HERO_SLIDES.length),
@@ -1779,19 +1789,28 @@ export default function SmartStructSite() {
               style={{ height: "6.75rem", display: "block" }}
             />
           </a>
-          <button
-            className="ss-menu-trigger"
-            onClick={() => setMenuOpen((o) => !o)}
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={menuOpen}
-          >
-            <span className="ss-menu-trigger-label">
-              {menuOpen ? "Close" : "Menu"}
-            </span>
-            <span className="ss-menu-trigger-icon">
-              <HamburgerIcon open={menuOpen} />
-            </span>
-          </button>
+          <div className="ss-nav-links">
+  {NAV_LINKS.filter((l) => l.label !== "Contact").map((link) => (
+    <a key={link.label} href={link.href} className="ss-nav-item">
+      {link.label}
+    </a>
+  ))}
+  <a href="#contact" className="ss-btn ss-btn-solid ss-nav-cta">
+    Contact <ArrowUpRight size={14} />
+  </a>
+</div>
+
+<button
+  className="ss-menu-trigger"
+  onClick={() => setMenuOpen((o) => !o)}
+  aria-label={menuOpen ? "Close menu" : "Open menu"}
+  aria-expanded={menuOpen}
+>
+  <span className="ss-menu-trigger-label">{menuOpen ? "Close" : "Menu"}</span>
+  <span className="ss-menu-trigger-icon">
+    <HamburgerIcon open={menuOpen} />
+  </span>
+</button>
         </nav>
 
        
