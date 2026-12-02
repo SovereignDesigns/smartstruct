@@ -429,6 +429,13 @@ body {
  .ss-blueprint-bg {
   background-color: ${COLORS.ink};
 }
+  :root { --sec-m: clamp(0.5rem, 1.6vw, 1.25rem); }
+.ss-inset {
+  margin-left: var(--sec-m);
+  margin-right: var(--sec-m);
+  border-radius: 6px;
+  overflow: hidden;
+}
 .ss-cookie-fab {
   position: fixed; bottom: 1.25rem; left: 1.25rem; z-index: 9500;
   display: flex; align-items: center; justify-content: center;
@@ -898,7 +905,7 @@ body {
   .ss-gallery-item:hover img { transform: scale(1.05); }
 
   /* process / about / stats sections */
-  .ss-process-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));color:000000;  gap: 1.25rem; margin-top: 3rem; }
+  .ss-process-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));color:000000;  gap: 1.25rem; margin-top: 3rem; }
   .ss-process-step { position: relative; padding: 0 1.5rem 2rem; text-align: center;color:#000000; }
   .ss-process-num {
     font-family: ${FONTS.display}; font-weight: 700; font-size: 2.5rem;
@@ -1983,7 +1990,7 @@ export default function SmartStructSite() {
           </div>
         </section>
         <Marquee />
-        <SadcMapFilter />
+       
 
         {/* ── SERVICES SLIDER ── */}
         <ServicesShowcase onOpen={openCategory} />
