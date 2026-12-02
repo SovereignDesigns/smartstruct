@@ -1,0 +1,475 @@
+.ssp-section {
+  padding: 0 0;
+  background: #f7f6f3;
+  border-bottom: 1px solid rgba(28, 35, 44, 0.1);
+  scroll-margin-top: 4rem;
+}
+.ssp-wrap {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.ssp-head {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+.ssp-eyebrow {
+  font-family: "IBM Plex Mono", "SFMono-Regular", Menlo, monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #c85e12;
+  margin: 0 0 0.75rem;
+}
+.ssp-eyebrow-center {
+  text-align: center;
+}
+.ssp-heading {
+  font-family:
+    "Gill Sans", "Gill Sans MT", "Jost", "Century Gothic", "Segoe UI",
+    sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.75rem, 4vw, 3rem);
+  text-transform: uppercase;
+  color: #1c232c;
+  margin: 0;
+  line-height: 1.02;
+}
+.ssp-lead {
+  font-family:
+    "Gill Sans", "Gill Sans MT", "Jost", "Segoe UI", Calibri, sans-serif;
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: #5c6975;
+  margin: 1rem auto 0;
+  max-width: 52ch;
+}
+
+.ssp-group {
+  margin-bottom: 3rem;
+}
+.ssp-group-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: "IBM Plex Mono", Menlo, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #1c232c;
+  margin: 0 0 1.25rem;
+}
+
+.ssp-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: #f4761f;
+  display: inline-block;
+  animation: ssp-pulse 1.8s ease-out infinite;
+}
+@keyframes ssp-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(244, 118, 31, 0.55);
+  }
+  100% {
+    box-shadow: 0 0 0 0.6rem rgba(244, 118, 31, 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ssp-dot {
+    animation: none;
+  }
+}
+
+.ssp-card {
+  background: #fff;
+  border: 1px solid rgba(28, 35, 44, 0.1);
+  border-radius: 2px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+}
+.ssp-card-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+}
+@media (max-width: 860px) {
+  .ssp-card-top {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ssp-hero {
+  position: relative;
+  display: block;
+  padding: 0;
+  border: 0;
+  cursor: zoom-in;
+  background: #0b0f14;
+  min-height: 18rem;
+}
+.ssp-hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.45, 0.02, 0.09, 0.98);
+}
+.ssp-hero:hover img {
+  transform: scale(1.03);
+}
+.ssp-badge {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 2px;
+  font-family: "IBM Plex Mono", Menlo, monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: rgba(11, 15, 20, 0.88);
+  color: #fff;
+  backdrop-filter: blur(6px);
+}
+.ssp-badge-completed .ssp-dot {
+  background: #0b6b3a;
+  animation: none;
+}
+
+.ssp-info {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+}
+.ssp-title {
+  font-family:
+    "Gill Sans", "Gill Sans MT", "Jost", "Century Gothic", "Segoe UI",
+    sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.4rem, 2.6vw, 2rem);
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: #1c232c;
+  margin: 0 0 1rem;
+}
+.ssp-meta {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+.ssp-meta li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: "Gill Sans", "Jost", "Segoe UI", sans-serif;
+  font-size: 0.8125rem;
+  color: #5c6975;
+}
+.ssp-meta svg {
+  color: #0b6b3a;
+  flex-shrink: 0;
+}
+.ssp-summary {
+  font-family: "Gill Sans", "Jost", "Segoe UI", sans-serif;
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: #444;
+  margin: 0 0 1.25rem;
+}
+.ssp-scope {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: auto;
+}
+.ssp-chip {
+  font-family: "Gill Sans", "Jost", "Segoe UI", sans-serif;
+  font-size: 0.75rem;
+  padding: 0.3rem 0.65rem;
+  border: 1px solid rgba(11, 107, 58, 0.3);
+  color: #0a5a30;
+  border-radius: 2px;
+  background: rgba(11, 107, 58, 0.05);
+}
+
+.ssp-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid rgba(28, 35, 44, 0.1);
+  border-bottom: 1px solid rgba(28, 35, 44, 0.1);
+  background: #faf6ef;
+}
+@media (max-width: 760px) {
+  .ssp-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+.ssp-stat {
+  padding: 1.5rem 1.25rem;
+  text-align: center;
+  border-right: 1px solid rgba(28, 35, 44, 0.08);
+}
+.ssp-stat:last-child {
+  border-right: 0;
+}
+.ssp-stat-value {
+  font-family: "Gill Sans", "Jost", "Segoe UI", sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  color: #0b6b3a;
+  line-height: 1;
+}
+.ssp-stat-value small {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #5c6975;
+  margin-left: 0.3rem;
+}
+.ssp-stat-label {
+  font-family: "IBM Plex Mono", Menlo, monospace;
+  font-size: 0.625rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #5c6975;
+  margin-top: 0.6rem;
+}
+
+.ssp-detail {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 3rem;
+  padding: 2.5rem 2rem;
+}
+@media (max-width: 860px) {
+  .ssp-detail {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+.ssp-sub {
+  font-family: "Gill Sans", "Jost", "Segoe UI", sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: #c85e12;
+  margin: 0 0 1.25rem;
+}
+.ssp-steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+.ssp-steps li {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+.ssp-step-num {
+  font-family: "Gill Sans", "Jost", "Segoe UI", sans-serif;
+  font-weight: 700;
+  font-size: 0.8125rem;
+  color: #1c232c;
+  border: 1px solid rgba(28, 35, 44, 0.18);
+  border-radius: 50%;
+  width: 2.1rem;
+  height: 2.1rem;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ssp-steps h5 {
+  font-family: "Gill Sans", "Jost", "Segoe UI", sans-serif;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  text-transform: uppercase;
+  margin: 0 0 0.25rem;
+  color: #1c232c;
+}
+.ssp-steps p {
+  font-family: "Gill Sans", "Jost", "Segoe UI", sans-serif;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: #5c6975;
+  margin: 0;
+}
+.ssp-highlights {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+.ssp-highlights li {
+  position: relative;
+  padding-left: 1.1rem;
+  font-family: "Gill Sans", "Jost", "Segoe UI", sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: #444;
+}
+.ssp-highlights li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 0.4rem;
+  height: 0.4rem;
+  background: #f4761f;
+  border-radius: 50%;
+}
+
+.ssp-gallery {
+  padding: 0 2rem 2.5rem;
+}
+.ssp-thumbs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
+  gap: 0.75rem;
+}
+.ssp-thumb {
+  position: relative;
+  padding: 0;
+  border: 1px solid rgba(28, 35, 44, 0.1);
+  background: #0b0f14;
+  cursor: zoom-in;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: 2px;
+}
+.ssp-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition:
+    transform 0.4s ease,
+    opacity 0.3s ease;
+}
+.ssp-thumb:hover img {
+  transform: scale(1.06);
+  opacity: 0.8;
+}
+.ssp-thumb span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 1.4rem 0.6rem 0.5rem;
+  text-align: left;
+  font-family: "Gill Sans", "Jost", "Segoe UI", sans-serif;
+  font-size: 0.6875rem;
+  line-height: 1.3;
+  color: #fff;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.78));
+}
+
+.ssp-cta {
+  text-align: center;
+  margin-top: 1rem;
+}
+.ssp-cta-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: "Gill Sans", "Jost", "Segoe UI", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #0b6b3a;
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 2px;
+}
+.ssp-cta-link:hover {
+  color: #f4761f;
+}
+
+.ssp-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: rgba(8, 10, 14, 0.94);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3.5rem 4rem;
+}
+@media (max-width: 640px) {
+  .ssp-lightbox {
+    padding: 3.5rem 0.5rem;
+  }
+}
+.ssp-lb-figure {
+  margin: 0;
+  max-width: 100%;
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.ssp-lb-figure img {
+  max-width: 100%;
+  max-height: calc(100vh - 11rem);
+  object-fit: contain;
+  display: block;
+  background: #fff;
+}
+.ssp-lb-figure figcaption {
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 0.8rem;
+  font-family: "Gill Sans", "Jost", "Segoe UI", sans-serif;
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+.ssp-lb-figure figcaption span {
+  font-family: "IBM Plex Mono", Menlo, monospace;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.55);
+}
+.ssp-lb-btn {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.ssp-lb-btn:hover {
+  background: rgba(244, 118, 31, 0.9);
+}
+.ssp-lb-close {
+  top: 1rem;
+  right: 1rem;
+}
+.ssp-lb-prev {
+  left: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.ssp-lb-next {
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+}

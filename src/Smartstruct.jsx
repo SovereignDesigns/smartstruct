@@ -4,7 +4,7 @@ import foundationImg from "./assets/hero-1.png";
 import wastewaterHero from "./assets/septic-tank.png";
 import wastewaterTanks from "./assets/septic-tanks.png";
 import wastewaterAeration from "./assets/sewage-system.png";
-import waterSupplyHero from "./assets/industry-1.png";
+import waterSupplyHero from "./assets/hills-aerial.jpg";
 import waterSupplyPump from "./assets/industry-2.png";
 import roadsHero from "./assets/road.jpg";
 import roadsConstruction from "./assets/project3.jpg";
@@ -22,8 +22,8 @@ import buildingFacade from "./assets/building-facade.png";
 import floorplanBlueprint from "./assets/floorplan-blueprint.png";
 import wireframeHouse from "./assets/wireframe-house.png";
 import bimModel from "./assets/bim-model.png";
-import heroDarkTexture from "./assets/dark-texture.png";
 import SadcMapFilter from "./components/SadcMapFilter";
+import ProjectsSection from "./components/ProjectsSection";
 import houseCutaway from "./assets/house-cutaway.png";
 import {
   Building2,
@@ -175,28 +175,37 @@ const SERVICES = [
   },
 ];
 
-const HERO_BG = heroDarkTexture;
+const HERO_BG = waterSupplyHero;
 const HERO_SLIDES = [
   {
     graphic: bimModel,
     eyebrow: "SmartStruct — Consulting Engineers",
-    title: "Bringing Your Ideas To Reality",
+    lead: "Bringing your ideas to",
+    accent: "Reality",
     subtitle: "Engineering  /  Infrastructure  /  Technology",
     copy: "Pioneering structural, water and infrastructure engineering that's built to perform on site, not just on paper.",
+    card: "BIM-Led Design",
+    cardCopy: "One coordinated model for structural, civil and services.",
   },
   {
     graphic: houseCutaway,
     eyebrow: "Engineering",
-    title: "Structures Engineered To Last",
+    lead: "Structures engineered to",
+    accent: "Last",
     subtitle: "Building Structural Design  /  Roads Design",
     copy: "Every wall, roof and foundation is modelled and detailed layer by layer, so what's built matches exactly what was designed.",
+    card: "Structural Design",
+    cardCopy: "Foundations to roofs, detailed layer by layer.",
   },
   {
-    graphic: bimModel,
+    graphic: wireframeHouse,
     eyebrow: "Infrastructure",
-    title: "Built From The Model Up",
+    lead: "Built from the model",
+    accent: "Up",
     subtitle: "BIM-Led Design  /  Full Coordination",
     copy: "Structural, civil and services all live in one coordinated model, so clashes get caught on screen, long before they cost time on site.",
+    card: "Integrated Delivery",
+    cardCopy: "Clashes caught on screen, not on site.",
   },
 ];
 
@@ -313,6 +322,12 @@ const NAV_LINKS = [
     preview: foundationImg,
   },
   {
+    label: "Projects",
+    href: "#projects",
+    sub: "Ongoing work",
+    preview: wastewaterAerial,
+  },
+  {
     label: "About",
     href: "#about",
     sub: "Why SmartStruct",
@@ -329,16 +344,16 @@ const NAV_LINKS = [
 const CATEGORY_VIDEO = ["", "", ""];
 
 const COLORS = {
-  ink: "#FAF6EF",          
-  inkElevated: "#F2EAD9",   
-  inkLine: "rgba(11,107,58,0.16)", 
+  ink: "#FAF6EF",
+  inkElevated: "#F2EAD9",
+  inkLine: "rgba(11,107,58,0.16)",
   paper: "#f7f6f3",
   paperLine: "rgba(28,35,44,0.1)",
   graphite: "#1c232c",
   muted: "#5c6975",
-  cyan: "#F4761F",          
+  cyan: "#F4761F",
   cyanDim: "#c85e12",
-  amber: "#0B6B3A",         
+  amber: "#0B6B3A",
   amberDim: "#0a5a30",
   white: "#ffffff",
 };
@@ -649,121 +664,6 @@ body {
 
 .ss-reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.8s cubic-bezier(.16,1,.3,1), transform 0.8s cubic-bezier(.16,1,.3,1); }
 .ss-reveal.is-in { opacity: 1; transform: translateY(0); }
-  .ss-hero-full {
-    position: relative;
-    height: 100vh;
-    min-height: 38rem;
-    overflow: hidden;
-    background: ${COLORS.ink} no-repeat center / cover;
-  }
-  .ss-hero-scrim {
-    position: absolute; inset: 0; z-index: 2;
-    background:
-      linear-gradient(100deg, rgba(250,246,239,0.94) 0%, rgba(250,246,239,0.82) 42%, rgba(250,246,239,0.5) 75%, rgba(250,246,239,0.72) 100%),
-      linear-gradient(0deg, rgba(250,246,239,0.9) 0%, rgba(250,246,239,0.1) 30%, rgba(250,246,239,0.1) 70%, rgba(250,246,239,0.9) 100%);
-  }
-  .ss-hero-grid-overlay {
-    position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0.16;
-    background-image:
-      linear-gradient(${COLORS.cyan} 1px, transparent 1px),
-      linear-gradient(90deg, ${COLORS.cyan} 1px, transparent 1px);
-    background-size: 56px 56px, 56px 56px;
-    animation: gridDrift 50s linear infinite;
-    -webkit-mask-image: radial-gradient(ellipse at 20% 50%, #000 0%, transparent 70%);
-    mask-image: radial-gradient(ellipse at 20% 50%, #000 0%, transparent 70%);
-  }
-  .ss-hero-slide {
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    z-index: 0;
-    transition: opacity 1.4s ${easeSmooth};
-  }
-  .ss-hero-slide.is-active { opacity: 1; z-index: 1; }
-  .ss-hero-slide img {
-    width: 100%; height: 100%; object-fit: cover; display: block;
-  }
-  .ss-hero-content {
-    position: absolute; inset: 0; z-index: 5;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    text-align: center; padding: 6.5rem 1.5rem 5rem;
-  }
-  .ss-hero-eyebrow {
-    font-family: ${FONTS.mono}; font-size: 0.6875rem; letter-spacing: 0.22em;
-    text-transform: uppercase; color: ${COLORS.cyan};
-    display: inline-flex; align-items: center; gap: 0.5rem;
-  }
-  .ss-hero-eyebrow::before, .ss-hero-eyebrow::after {
-    content: ''; width: 1.5rem; height: 1px; background: ${COLORS.cyan}; opacity: 0.7;
-  }
-  .ss-hero-title {
-    font-family: ${FONTS.display}; font-weight: 600;
-    font-size: clamp(2.5rem, 7.5vw, 5.75rem); line-height: 1.02;
-    letter-spacing: 0.01em; text-transform: uppercase; color: #1c232c;
-    margin: 1.25rem auto 0; max-width: 22ch;
-  }
-  .ss-hero-subtitle {
-    font-family: ${FONTS.mono}; font-size: 0.75rem; letter-spacing: 0.16em;
-    text-transform: uppercase; color: rgba(28,35,44,0.75);
-    margin: 1.5rem 0 0;
-  }
-  .ss-hero-cta-row {
-    margin-top: 2.5rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
-  }
-  .ss-hero-dots {
-    display: flex; gap: 0.6rem; align-items: center;
-  }
-  .ss-hero-dot {
-    width: 0.4rem; height: 0.4rem; border-radius: 50%; border: none; padding: 0;
-    background: rgba(28,35,44,0.3); cursor: pointer;
-    transition: background 0.25s ease, transform 0.25s ease;
-  }
-  .ss-hero-dot.is-active { background: ${COLORS.cyan}; transform: scale(1.6); }
-.ss-hero-wordmark {
-    position: absolute; top: 8%; left: 0; right: 0; z-index: 1;
-    display: flex; justify-content: center; overflow: hidden; pointer-events: none;
-  }
-  .ss-hero-wordmark-text {
-    font-family: ${FONTS.display}; font-weight: 700; text-transform: uppercase;
-    font-size: clamp(3rem, 11vw, 9.5rem); line-height: 1; letter-spacing: 0.02em;
-    color: rgba(244, 118, 33, 0.1); white-space: nowrap;
-  }
-
-  /* ── Split hero layout: glowing copy on the left, floating cutout render on the right ── */
-  .ss-hero-split {
-    position: absolute; inset: 0; z-index: 5;
-    display: grid; grid-template-columns: 1.15fr 1fr; align-items: center;
-    gap: 2.5rem; max-width: 84rem; margin: 0 auto;
-    padding: 7.5rem 3rem 8rem;
-  }
-  .ss-hero-copy-v2 {
-    text-align: left; animation: slideUp 0.7s ${easeSmooth} both;
-  }
-  .ss-hero-accent-line {
-    display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;
-  }
-  .ss-hero-accent-line span:first-child {
-    width: 2.5rem; height: 2px; background: ${COLORS.cyan};
-    box-shadow: 0 0 8px ${COLORS.cyan};
-  }
-  .ss-hero-title-pop {
-    font-family: ${FONTS.display}; font-weight: 700;
-    font-size: clamp(2.75rem, 6.4vw, 5.5rem); line-height: 0.98;
-    letter-spacing: -0.01em; text-transform: uppercase; color: ${COLORS.graphite};
-    margin: 0 0 1.1rem; max-width: 15ch;
-    text-shadow:
-      0 0 18px rgba(244,118,33,0.5),
-      0 0 46px rgba(244,118,33,0.28),
-      0 6px 26px rgba(0,0,0,0.55);
-  }
-  .ss-hero-subtitle-v2 {
-    font-family: ${FONTS.mono}; font-size: 0.75rem; letter-spacing: 0.16em;
-    text-transform: uppercase; color: ${COLORS.cyan}; margin: 0 0 1.25rem;
-  }
-  .ss-hero-copy-sub-v2 {
-    font-family: ${FONTS.body}; font-size: 0.9375rem; line-height: 1.7;
-    color: rgba(28,35,44,0.68); max-width: 40ch; margin: 0 0 2.25rem;
-  }
 .ss-card-blurb {
   display: -webkit-box;
   -webkit-line-clamp: 3;
@@ -776,76 +676,185 @@ body {
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
-  .ss-hero-graphic-wrap {
-    position: relative; height: 28rem; display: flex; align-items: center; justify-content: center;
-  }
-  .ss-hero-graphic-wrap::before {
-    content: ''; position: absolute; inset: -12%; z-index: 0;
-    background: radial-gradient(circle, rgba(244,118,33,0.32) 0%, rgba(11,107,58,0.14) 45%, rgba(244,118,33,0) 68%);
-    filter: blur(6px);
-    animation: heroGlowPulse 5s ease-in-out infinite;
-  }
-  .ss-hero-graphic {
-    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
-    opacity: 0; transform: scale(0.94); z-index: 1;
-    transition: opacity 1s ${easeSmooth}, transform 1.2s ${easeSmooth};
-    filter: drop-shadow(0 24px 40px rgba(0,0,0,0.55)) drop-shadow(0 0 26px rgba(244,118,33,0.25));
-  }
-  .ss-hero-graphic.is-active {
-    opacity: 1; transform: scale(1);
-    animation: heroFloat 7s ease-in-out infinite;
-  }
-  .ss-hero-graphic-wrap .ss-corner::before,
-  .ss-hero-graphic-wrap .ss-corner::after { background: ${COLORS.cyan}; }
+  /* ══ HERO — full-bleed photo, glass type that melts into the scene, frosted cards ══ */
+  @keyframes hKen { from { transform: scale(1.06) translate3d(0,0,0); } to { transform: scale(1.18) translate3d(-1.5%,-1%,0); } }
+  @keyframes hSheen { 0%,100% { opacity: .55; transform: translate3d(-4%,0,0); } 50% { opacity: .95; transform: translate3d(4%,-2%,0); } }
+  @keyframes hOrb { 0% { transform: translate3d(0,0,0) scale(1); opacity: 0; } 15% { opacity: var(--o,.7); } 85% { opacity: var(--o,.7); } 100% { transform: translate3d(var(--dx,30px),-38vh,0) scale(1.35); opacity: 0; } }
+  @keyframes hLine { from { opacity: 0; transform: translateY(1.1em); filter: blur(14px); } to { opacity: 1; transform: translateY(0); filter: blur(0); } }
+  @keyframes hRise { from { opacity: 0; transform: translateY(3.5rem) scale(.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+  @keyframes hBob { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-9px) rotate(1.6deg); } }
+  @keyframes hAccent { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+  @keyframes hProgress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
-  .ss-hero-bottom-row {
-    position: absolute; left: 0; right: 0; bottom: 2.5rem; z-index: 6;
-    display: flex; align-items: center; justify-content: center;
-    gap: 1.5rem; padding: 0 2.5rem;
+  .ss-hero-full { position: relative; min-height: 100vh; min-height: 100svh; overflow: hidden; isolation: isolate; background: #0b2a1c; }
+  .ss-hero-photo { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+  .ss-hero-photo img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    filter: saturate(1.6) contrast(1.15) brightness(.92);
+    animation: hKen 22s ease-in-out infinite alternate; will-change: transform;
   }
-  .ss-hero-copy { max-width: 34rem; text-align: left; }
-  .ss-hero-copy-heading {
-    font-family: ${FONTS.display}; font-weight: 600;
-    font-size: clamp(1.85rem, 4.2vw, 3rem); line-height: 1.08;
-    text-transform: uppercase; color: ${COLORS.cyan}; margin: 0.75rem 0 1rem;
+  /* vivid colour grade: sky-lit from the top, brand orange / green washing through the scene */
+  .ss-hero-grade {
+    position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background:
+      linear-gradient(90deg, rgba(5,48,30,.78) 0%, rgba(5,48,30,.5) 38%, rgba(5,48,30,0) 70%),
+      radial-gradient(90% 60% at 18% 0%, rgba(255,170,90,.4) 0%, rgba(255,170,90,0) 60%),
+      radial-gradient(70% 55% at 100% 20%, rgba(70,214,140,.42) 0%, rgba(70,214,140,0) 62%),
+      linear-gradient(180deg, rgba(9,60,38,.28) 0%, rgba(9,60,38,.12) 38%, rgba(6,32,22,.55) 78%, rgba(6,32,22,.82) 100%);
+    mix-blend-mode: normal;
   }
-  .ss-hero-copy-sub {
-    font-family: ${FONTS.body}; font-size: 0.9375rem; line-height: 1.65;
-    color: rgba(28,35,44,0.75); max-width: 42ch; margin: 0 0 1.75rem;
+  .ss-hero-sheen {
+    position: absolute; inset: -10% -10% 30% -10%; z-index: 1; pointer-events: none;
+    background: radial-gradient(60% 70% at 50% 0%, rgba(255,255,255,.38) 0%, rgba(255,255,255,0) 70%);
+    mix-blend-mode: soft-light; animation: hSheen 9s ease-in-out infinite;
+  }
+  .ss-hero-orbs { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
+  .ss-hero-orbs span {
+    position: absolute; bottom: -8%; left: var(--x); width: var(--s); height: var(--s); border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, rgba(255,255,255,.95), rgba(255,214,150,.5) 45%, rgba(255,160,70,0) 72%);
+    filter: blur(var(--b,1px)); opacity: 0;
+    animation: hOrb var(--t) linear var(--d) infinite;
   }
 
-  .ss-hero-right-col { display: flex; flex-direction: column; align-items: flex-end; gap: 1rem; }
-  .ss-hero-nav-arrows { display: flex; gap: 0.6rem; }
-  .ss-hero-arrow-btn {
-  width: 4rem; height: 4rem; border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  background: rgba(28,35,44,0.06); border: 1px solid rgba(28,35,44,0.22); color: ${COLORS.graphite};
-  cursor: pointer; backdrop-filter: blur(6px);
-  transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
-}
-  .ss-hero-arrow-btn:hover { background: rgba(244,118,33,0.18); border-color: ${COLORS.cyan}; transform: scale(1.06); }
-
-  .ss-hero-thumbs { display: flex; gap: 0.75rem; }
-  .ss-hero-thumb {
-    width: 6rem; height: 4.25rem; border-radius: 4px; overflow: hidden;
-    border: 1px solid rgba(28,35,44,0.15); background: rgba(28,35,44,0.04); cursor: pointer; padding: 0.4rem;
-    backdrop-filter: blur(4px);
-    opacity: 0.55; transition: opacity 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+  .ss-hero-inner {
+    position: relative; z-index: 5; min-height: 100vh; min-height: 100svh;
+    max-width: 76rem; margin: 0 auto; padding: 7rem 2rem 1.75rem;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 2.5rem;
   }
-  .ss-hero-thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
-  .ss-hero-thumb.is-active { opacity: 1; border-color: ${COLORS.cyan}; transform: translateY(-4px); }
+  .ss-hero-copy-v3 { max-width: 60rem; margin-top: auto; }
+  .ss-hero-eyebrow3 {
+    display: inline-flex; align-items: center; gap: .7rem; margin: 0 0 1.4rem;
+    font-family: ${FONTS.mono}; font-size: .7rem; letter-spacing: .24em; text-transform: uppercase;
+    color: rgba(255,255,255,.88); text-shadow: 0 1px 12px rgba(0,0,0,.35);
+    animation: hLine .9s ${easeSmooth} .1s both;
+  }
+  .ss-hero-eyebrow3::before { content: ''; width: 2.4rem; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #ffb25e, #7dffb4); box-shadow: 0 0 12px rgba(255,178,94,.9); }
+
+  /* The type is a translucent white gradient: the photo shows through it and it fades into the scene below. */
+  .ss-hero-title3 {
+    margin: 0; font-family: ${FONTS.display}; font-weight: 500; font-size: clamp(2.3rem, 5.4vw, 4.5rem);
+    line-height: 1.06; letter-spacing: -.012em; text-transform: none;
+    background: linear-gradient(180deg, rgba(255,255,255,.98) 0%, rgba(255,255,255,.82) 55%, rgba(255,255,255,.5) 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 2px 22px rgba(255,255,255,.22)) drop-shadow(0 6px 34px rgba(4,30,20,.35));
+  }
+  .ss-hero-title3 .ln { display: block; animation: hLine 1s ${easeSmooth} both; }
+  .ss-hero-title3 .ln:nth-child(1) { animation-delay: .2s; }
+  .ss-hero-title3 .ln:nth-child(2) { animation-delay: .38s; }
+  .ss-hero-accent3 {
+    font-weight: 700;
+    background: linear-gradient(100deg, #ffd08a 0%, #ff8a2b 30%, #7dffb4 62%, #2fe08a 82%, #ffd08a 100%);
+    background-size: 220% 100%; -webkit-background-clip: text; background-clip: text;
+    color: transparent; -webkit-text-fill-color: transparent;
+    animation: hAccent 7s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px rgba(255,150,60,.55)) drop-shadow(0 0 40px rgba(60,224,140,.35));
+  }
+  .ss-hero-sub3 {
+    margin: 1.1rem 0 0; font-family: ${FONTS.mono}; font-size: .74rem; letter-spacing: .17em; text-transform: uppercase;
+    color: rgba(255,255,255,.82); text-shadow: 0 1px 14px rgba(0,0,0,.35); animation: hLine 1s ${easeSmooth} .55s both;
+  }
+  .ss-hero-text3 {
+    margin: .7rem 0 0; max-width: 36rem; font-family: ${FONTS.body}; font-size: 1rem; line-height: 1.7;
+    color: rgba(255,255,255,.8); text-shadow: 0 1px 16px rgba(0,0,0,.4); animation: hLine 1s ${easeSmooth} .7s both;
+  }
+  .ss-hero-cta3 { display: flex; flex-wrap: wrap; gap: .9rem; margin-top: 1.5rem; animation: hLine 1s ${easeSmooth} .85s both; }
+  .ss-hero-cta3 .ss-btn-solid {
+    background: linear-gradient(135deg, #ff9a3c, #F4761F); color: #fff;
+    box-shadow: 0 10px 30px rgba(244,118,33,.5), inset 0 1px 0 rgba(255,255,255,.4);
+  }
+  .ss-hero-cta3 .ss-btn-solid:hover { background: #fff; color: #F4761F; }
+  .ss-hero-cta3 .ss-btn-glass {
+    color: #fff; border: 1px solid rgba(255,255,255,.45); background: rgba(255,255,255,.14);
+    backdrop-filter: blur(14px) saturate(1.6); -webkit-backdrop-filter: blur(14px) saturate(1.6);
+  }
+  .ss-hero-cta3 .ss-btn-glass:hover { background: rgba(255,255,255,.28); border-color: #fff; color: #fff; }
+
+  .ss-hero-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .ss-hero-card {
+    position: relative; text-align: center; cursor: pointer; padding: 1rem 1.2rem 1.3rem; border-radius: 1.6rem; overflow: hidden;
+    color: #fff; font: inherit;
+    background: linear-gradient(160deg, rgba(255,255,255,.26) 0%, rgba(255,255,255,.1) 100%);
+    border: 1px solid rgba(255,255,255,.4);
+    backdrop-filter: blur(18px) saturate(1.7); -webkit-backdrop-filter: blur(18px) saturate(1.7);
+    box-shadow: 0 18px 50px rgba(3,28,18,.35), inset 0 1px 0 rgba(255,255,255,.55);
+    transition: transform .5s ${easeSmooth}, background .4s ease, border-color .4s ease, box-shadow .4s ease;
+    animation: hRise 1s ${easeSmooth} both;
+  }
+  .ss-hero-card:nth-child(1) { animation-delay: .9s; }
+  .ss-hero-card:nth-child(2) { animation-delay: 1.05s; }
+  .ss-hero-card:nth-child(3) { animation-delay: 1.2s; }
+  .ss-hero-card:hover { transform: translateY(-6px); }
+  .ss-hero-card.is-active {
+    background: linear-gradient(160deg, rgba(255,214,160,.42) 0%, rgba(125,255,180,.18) 100%);
+    border-color: rgba(255,255,255,.85);
+    box-shadow: 0 22px 60px rgba(244,118,33,.38), 0 0 0 1px rgba(255,255,255,.25), inset 0 1px 0 rgba(255,255,255,.7);
+    transform: translateY(-8px);
+  }
+  .ss-hero-card-art { height: 6rem; display: flex; align-items: center; justify-content: center; }
+  .ss-hero-card-art img {
+    max-width: 82%; max-height: 100%; object-fit: contain;
+    filter: drop-shadow(0 12px 16px rgba(0,40,25,.45)) saturate(1.35);
+    animation: hBob 6s ease-in-out infinite;
+  }
+  .ss-hero-card:nth-child(2) .ss-hero-card-art img { animation-delay: -2s; }
+  .ss-hero-card:nth-child(3) .ss-hero-card-art img { animation-delay: -4s; }
+  .ss-hero-card-title { margin: .6rem 0 .3rem; font-family: ${FONTS.display}; font-weight: 600; font-size: 1.02rem; text-shadow: 0 1px 10px rgba(0,0,0,.3); }
+  .ss-hero-card-text { margin: 0; font-family: ${FONTS.body}; font-size: .82rem; line-height: 1.5; color: rgba(255,255,255,.82); text-shadow: 0 1px 10px rgba(0,0,0,.3); }
+  .ss-hero-card-bar { position: absolute; left: 1.2rem; right: 1.2rem; bottom: .55rem; height: 3px; border-radius: 3px; background: rgba(255,255,255,.2); overflow: hidden; opacity: 0; transition: opacity .3s; }
+  .ss-hero-card.is-active .ss-hero-card-bar { opacity: 1; }
+  .ss-hero-card-bar i { display: block; height: 100%; background: linear-gradient(90deg, #ffb25e, #7dffb4); transform-origin: left; animation: hProgress 6s linear both; }
 
   @media (max-width: 900px) {
-    .ss-hero-split { grid-template-columns: 1fr; padding: 8.5rem 1.5rem 11rem; text-align: center; }
-    .ss-hero-copy-v2 { text-align: center; }
-    .ss-hero-accent-line { justify-content: center; }
-    .ss-hero-title-pop, .ss-hero-copy-sub-v2 { max-width: 28ch; margin-left: auto; margin-right: auto; }
-    .ss-hero-graphic-wrap { height: 15rem; margin-top: 1.5rem; }
+    .ss-hero-inner { padding: 7rem 1.25rem 1.5rem; }
+    .ss-hero-card-art { height: 5.2rem; }
+    .ss-hero-card-text { display: none; }
   }
   @media (max-width: 640px) {
-    .ss-hero-bottom-row { flex-direction: column; gap: 1rem; bottom: 1.5rem; }
-    .ss-hero-thumbs { display: none; }
+    .ss-hero-cards { gap: .6rem; }
+    .ss-hero-card { padding: .8rem .5rem 1rem; border-radius: 1.1rem; }
+    .ss-hero-card-art { height: 4rem; }
+    .ss-hero-card-title { font-size: .72rem; margin-top: .6rem; }
+    .ss-hero-text3 { font-size: .95rem; }
   }
+  @media (prefers-reduced-motion: reduce) {
+    .ss-hero-photo img, .ss-hero-sheen, .ss-hero-orbs span, .ss-hero-card-art img, .ss-hero-accent3 { animation: none !important; }
+  }
+
+  /* ══ SERVICES — full-screen slides that shrink to cards, slide, and grow back ══ */
+  .sv { position: relative; height: 100vh; height: 100svh; min-height: 34rem; overflow: hidden; background: radial-gradient(120% 90% at 50% 40%, #0f3d2b 0%, #06201a 70%, #04140f 100%); color: #fff; z-index: 2; }
+  .sv-track {
+    --g: 0px; --s: 1;
+    position: absolute; inset: 0; display: flex; gap: var(--g);
+    transform: scale(var(--s)) translateX(calc(var(--i) * (-100% - var(--g))));
+    transition: transform 1s ${easeSmooth}, gap 1s ${easeSmooth};
+    will-change: transform;
+  }
+  .sv.mini .sv-track { --g: 5vw; --s: .58; }
+  .sv-slide { flex: 0 0 100%; position: relative; }
+  .sv-card { position: absolute; inset: 0; overflow: hidden; border-radius: 0; transition: border-radius 1s ${easeSmooth}, box-shadow 1s ease; }
+  .sv.mini .sv-card { border-radius: 2.2rem; box-shadow: 0 30px 80px rgba(0,0,0,.55); }
+  .sv-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(1.35) contrast(1.08); transform: scale(1.04); transition: transform 6s ease; }
+  .sv-cut { position: absolute; right: 6%; top: 8%; bottom: 8%; height: 84%; width: 52%; object-fit: contain; filter: drop-shadow(0 30px 40px rgba(0,30,20,.5)) saturate(1.3); }
+  .sv-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(4,36,24,.8) 0%, rgba(4,36,24,.45) 45%, rgba(4,36,24,0) 80%), linear-gradient(0deg, rgba(4,20,14,.7) 0%, rgba(4,20,14,0) 45%); }
+  .sv-text { position: absolute; left: clamp(1.5rem, 6vw, 6rem); right: clamp(1.5rem, 6vw, 6rem); bottom: clamp(5.5rem, 14vh, 8rem); max-width: 46rem; }
+  .sv-text small { display: inline-flex; align-items: center; gap: .55rem; font-family: ${FONTS.mono}; font-size: .72rem; letter-spacing: .22em; text-transform: uppercase; color: #ffb25e; }
+  .sv-text h2 {
+    margin: .7rem 0 0; font-family: ${FONTS.display}; font-weight: 600; font-size: clamp(2.2rem, 6vw, 5rem); line-height: 1.02; letter-spacing: -.01em;
+    background: linear-gradient(180deg, rgba(255,255,255,.98) 0%, rgba(255,255,255,.7) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 4px 28px rgba(0,0,0,.4));
+  }
+  .sv-text p { margin: 1rem 0 0; max-width: 34rem; font-family: ${FONTS.body}; font-size: 1.02rem; line-height: 1.65; color: rgba(255,255,255,.84); text-shadow: 0 1px 14px rgba(0,0,0,.45); }
+  .sv-more { margin-top: 1.4rem; display: inline-flex; align-items: center; gap: .5rem; padding: .75rem 1.3rem; border-radius: 999px; cursor: pointer; font-family: ${FONTS.mono}; font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: #fff; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.45); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); transition: background .25s, color .25s; }
+  .sv-more:hover { background: #fff; color: #0b6b3a; }
+  .sv-count { position: absolute; z-index: 3; right: clamp(1.5rem, 6vw, 6rem); bottom: 1.6rem; display: flex; align-items: center; gap: .9rem; font-family: ${FONTS.display}; font-weight: 600; font-size: 1.5rem; transition: opacity .6s ease; }
+  .sv-count span { font-size: .95rem; color: rgba(255,255,255,.6); font-weight: 400; }
+  .sv-count button { width: 2.9rem; height: 2.9rem; border-radius: 50%; display: grid; place-items: center; cursor: pointer; color: #fff; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.4); backdrop-filter: blur(10px); transition: background .25s, transform .25s; }
+  .sv-count button:hover { background: #F4761F; border-color: #F4761F; transform: scale(1.08); }
+  .sv-label { position: absolute; z-index: 3; top: 1.8rem; left: 50%; transform: translateX(-50%); font-family: ${FONTS.mono}; font-size: .72rem; letter-spacing: .3em; text-transform: uppercase; color: rgba(255,255,255,.75); opacity: 0; transition: opacity .8s ease; }
+  .sv.mini .sv-label { opacity: 1; }
+  @media (max-width: 700px) { .sv.mini .sv-track { --g: 6vw; --s: .66; } .sv-cut { width: 80%; right: 10%; top: 6%; height: 50%; } .sv-text p { font-size: .92rem; } }
+  @media (prefers-reduced-motion: reduce) { .sv-track, .sv-card { transition-duration: .01s; } }
+
   /* overlay pages */
   .ss-overlay { position: fixed; inset: 0; z-index: 9000; overflow-y: auto; overflow-x: hidden; background: ${COLORS.ink}; animation: fadeIn 0.4s ${easeSmooth} both; }
   .ss-overlay-hero { position: relative; width: 100%; height: 68vh; min-height: 26rem; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; }
@@ -868,7 +877,7 @@ body {
   .ss-eyebrow { font-family: ${FONTS.mono}; font-size: 0.6875rem; letter-spacing: 0.1em; text-transform: uppercase; color: ${COLORS.cyanDim}; margin-bottom: 0.75rem; }
   .ss-heading { font-family: ${FONTS.display}; font-weight: 700; font-size: clamp(1.75rem, 4vw, 3rem); line-height: 1.02; text-transform: uppercase; color: ${COLORS.graphite}; margin: 0 0 1.25rem; }
   .ss-body { font-family: ${FONTS.body}; font-size: 0.9375rem; line-height: 1.7; color: #444; max-width: 62ch; }
-  .ss-dark-section { background: ${COLORS.amber}; color: #fff; }
+  .ss-dark-section { background: ${COLORS.inkElevated}; color: #fff; }
   .ss-dark-section .ss-heading { color: #fff; }
   .ss-dark-section .ss-body { color: rgba(255,255,255,0.72); }
 
@@ -889,8 +898,8 @@ body {
   .ss-gallery-item:hover img { transform: scale(1.05); }
 
   /* process / about / stats sections */
-  .ss-process-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1.25rem; margin-top: 3rem; }
-  .ss-process-step { position: relative; padding: 0 1.5rem 2rem; text-align: center; }
+  .ss-process-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));color:000000;  gap: 1.25rem; margin-top: 3rem; }
+  .ss-process-step { position: relative; padding: 0 1.5rem 2rem; text-align: center;color:#000000; }
   .ss-process-num {
     font-family: ${FONTS.display}; font-weight: 700; font-size: 2.5rem;
     color: ${COLORS.cyanDim}; line-height: 1; margin: 0 auto 1rem; opacity: 0.85;
@@ -899,7 +908,7 @@ body {
     font-family: ${FONTS.display}; font-weight: 600; font-size: 1.125rem;
     text-transform: uppercase; letter-spacing: 0.01em; margin: 0 0 0.6rem;
   }
-  .ss-process-desc { font-family: ${FONTS.body}; font-size: 0.8125rem; line-height: 1.6; color: rgba(255,255,255,0.65); margin: 0; }
+  .ss-process-desc { font-family: ${FONTS.body}; font-size: 0.8125rem; line-height: 1.6; color: rgba(0, 0, 0, 0.65); margin: 0; }
 
   /* Lifecycle section (five-stage PMO diagram + text) */
   .ss-lifecycle-wrap {
@@ -941,8 +950,7 @@ body {
   }
   .ss-section-bg-wrapper::after {
     content: ''; position: absolute; inset: 0; z-index: -1;
-    background:
-      linear-gradient(180deg, rgba(11,15,20,0.88) 0%, rgba(11,15,20,0.94) 45%, rgba(11,15,20,0.98) 100%);
+    background: ${COLORS.inkElevated}; backdrop-filter: blur(2px);
   }
 
   /* Process cards rendered as glass panels on top of the section background,
@@ -1012,7 +1020,7 @@ body {
   }
   .ss-contact-value {
     font-family: ${FONTS.body}; font-size: 0.9375rem; line-height: 1.6;
-    color: #fff; margin: 0;
+    color: #057433; margin: 0;
   }
   .ss-contact-value a { color: #fff; text-decoration: none; }
   .ss-contact-value a:hover { color: ${COLORS.cyan}; }
@@ -1130,30 +1138,6 @@ body {
     .ss-cf-center { order: -1; }
   }
 `;
-function TiltCard({ children, style, className, onClick }) {
-  const ref = useRef(null);
-  const onMove = (e) => {
-    const el = ref.current;
-    if (!el) return;
-    const r = el.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width - 0.5;
-    const y = (e.clientY - r.top) / r.height - 0.5;
-    el.style.transform = `perspective(900px) rotateX(${(-y * 6).toFixed(2)}deg) rotateY(${(x * 8).toFixed(2)}deg) translateY(-4px)`;
-  };
-  const onLeave = () => { if (ref.current) ref.current.style.transform = ""; };
-  return (
-    <div
-      ref={ref}
-      className={className}
-      style={{ ...style, transition: "transform 0.35s cubic-bezier(.16,1,.3,1)" }}
-      onMouseMove={onMove}
-      onMouseLeave={onLeave}
-      onClick={onClick}
-    >
-      {children}
-    </div>
-  );
-}
 const HamburgerIcon = ({ open }) => (
   <svg width="18" height="14" viewBox="0 0 18 14" fill="none">
     {open ? (
@@ -1330,51 +1314,6 @@ const LinkedinIcon = ({
     <circle cx="4" cy="4" r="2" />
   </svg>
 );
-// ─── Drag-scroll hook ───────────────────────────────────────────────────────
-function useDragScroll(ref) {
-  const drag = useRef({ active: false, startX: 0, scrollLeft: 0 });
-  const onPointerDown = useCallback(
-    (e) => {
-      const el = ref.current;
-      if (!el) return;
-      drag.current = {
-        active: true,
-        startX: e.pageX - el.offsetLeft,
-        scrollLeft: el.scrollLeft,
-      };
-      el.setPointerCapture(e.pointerId);
-      el.classList.add("is-dragging");
-    },
-    [ref],
-  );
-  const onPointerMove = useCallback(
-    (e) => {
-      if (!drag.current.active) return;
-      const el = ref.current;
-      if (!el) return;
-      const x = e.pageX - el.offsetLeft;
-      const walk = (x - drag.current.startX) * 1.4;
-      el.scrollLeft = drag.current.scrollLeft - walk;
-    },
-    [ref],
-  );
-  const onPointerUp = useCallback(
-    (e) => {
-      drag.current.active = false;
-      const el = ref.current;
-      if (!el) return;
-      el.releasePointerCapture(e.pointerId);
-      el.classList.remove("is-dragging");
-    },
-    [ref],
-  );
-  return {
-    onPointerDown,
-    onPointerMove,
-    onPointerUp,
-    onPointerLeave: onPointerUp,
-  };
-}
 function useReveal() {
   const ref = useRef(null);
   useEffect(() => {
@@ -1394,6 +1333,86 @@ function useReveal() {
   }, []);
   return ref;
 }
+// Full-bleed visual for each service slide (cutouts sit on a brand gradient instead of being cropped)
+const SERVICE_SLIDES = {
+  "SS-01": { src: foundationImg, cutout: true, tint: "linear-gradient(135deg,#0b6b3a 0%,#0d8f6a 55%,#f4761f 140%)" },
+  "SS-02": { src: roadsHero },
+  "SS-03": { src: wastewaterAerial },
+  "SS-04": { src: waterTowerRural },
+  "SS-05": { src: webdev },
+};
+
+function ServicesShowcase({ onOpen }) {
+  const N = SERVICES.length;
+  const [i, setI] = useState(0);
+  const [mini, setMini] = useState(false);
+  const [on, setOn] = useState(false);
+  const ref = useRef(null);
+  const stepRef = useRef(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setOn(e.isIntersecting), { threshold: 0.5 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  // shrink to cards -> slide -> grow back, then rest, then repeat (only while on screen)
+  useEffect(() => {
+    if (!on) return;
+    let timers = [];
+    const clear = () => { timers.forEach(clearTimeout); timers = []; };
+    const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+    const step = () => {
+      setMini(true);
+      later(() => setI((x) => (x + 1) % N), 1000);
+      later(() => setMini(false), 2000);
+      later(step, 5400);
+    };
+    stepRef.current = () => { clear(); step(); };
+    later(step, 3200);
+    return clear;
+  }, [on, N]);
+
+  return (
+    <section id="services" ref={ref} className={`sv ${mini ? "mini" : ""}`}>
+      <div className="sv-track" style={{ "--i": i }}>
+        {SERVICES.map((svc, k) => {
+          const v = SERVICE_SLIDES[svc.code] || { src: svc.image };
+          const Icon = svc.icon;
+          return (
+            <div className="sv-slide" key={svc.code} aria-hidden={k !== i}>
+              <div className="sv-card" style={v.cutout ? { background: v.tint } : undefined}>
+                {!v.cutout && <img className="sv-bg" src={v.src} alt="" />}
+                {v.cutout && <img className="sv-cut" src={v.src} alt="" />}
+                <div className="sv-shade" />
+                <div className="sv-text">
+                  <small><Icon size={14} strokeWidth={1.8} /> {CATEGORIES[svc.category].label} · {svc.code}</small>
+                  <h2>{svc.name}</h2>
+                  <p>{svc.blurb}</p>
+                  <button type="button" className="sv-more" onClick={() => onOpen(svc.category)} tabIndex={k === i ? 0 : -1}>
+                    View details <ArrowUpRight size={14} />
+                  </button>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      <div className="sv-count">
+        {String(i + 1).padStart(2, "0")}
+        <span>… {String(N).padStart(2, "0")}</span>
+        <button type="button" onClick={() => stepRef.current && stepRef.current()} aria-label="Next service">
+          <ArrowUpRight size={18} style={{ transform: "rotate(45deg)" }} />
+        </button>
+      </div>
+      <div className="sv-label">Our Services</div>
+    </section>
+  );
+}
+
 // ─── Category overlay (full-screen page per tab) ───────────────────────────
 function CategoryOverlay({ categoryIndex, onClose }) {
   const category = CATEGORIES[categoryIndex];
@@ -1602,12 +1621,10 @@ export default function SmartStructSite() {
   const navPillRef = useRef(null);
   const navBarRef = useRef(null);
   const itemRefs = useRef([]);
-  const sliderRef = useRef(null);
-  const slider = useDragScroll(sliderRef);
   const [cookieModalOpen, setCookieModalOpen] = useState(false);
   const processReveal = useReveal();
-const lifecycleReveal = useReveal();
-const aboutReveal = useReveal();
+  const lifecycleReveal = useReveal();
+  const aboutReveal = useReveal();
   const [cookiePrefs, setCookiePrefs] = useState(() => {
     if (typeof window !== "undefined") {
       const saved = localStorage.getItem("ss-cookie-prefs");
@@ -1632,15 +1649,15 @@ const aboutReveal = useReveal();
     localStorage.setItem("ss-cookie-prefs", JSON.stringify(prefs));
     setCookieModalOpen(false);
   };
- useEffect(() => {
-  const locked = overlayCategory !== null || menuOpen;
-  document.documentElement.style.overflow = locked ? "hidden" : "";
-  document.body.style.overflow = locked ? "hidden" : "";
-  return () => {
-    document.documentElement.style.overflow = "";
-    document.body.style.overflow = "";
-  };
-}, [overlayCategory, menuOpen]);
+  useEffect(() => {
+    const locked = overlayCategory !== null || menuOpen;
+    document.documentElement.style.overflow = locked ? "hidden" : "";
+    document.body.style.overflow = locked ? "hidden" : "";
+    return () => {
+      document.documentElement.style.overflow = "";
+      document.body.style.overflow = "";
+    };
+  }, [overlayCategory, menuOpen]);
 
   useEffect(() => {
     const id = setInterval(
@@ -1684,9 +1701,6 @@ const aboutReveal = useReveal();
     setOverlayCategory(index);
   };
   const closeOverlay = () => setOverlayCategory(null);
-  const prevHeroSlide = () =>
-    setHeroSlide((i) => (i - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
-  const nextHeroSlide = () => setHeroSlide((i) => (i + 1) % HERO_SLIDES.length);
   const categoryPreview = (index) =>
     (SERVICES.find((s) => s.category === index) || {}).image;
 
@@ -1730,10 +1744,13 @@ const aboutReveal = useReveal();
             left: 0,
             right: 0,
             zIndex: 10003,
+            background: "rgba(255, 255, 255, 0.92)",
+            backdropFilter: "blur(8px)",
+            boxShadow: shadow,
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            padding: "1.1rem 1.5rem",
+            padding: 0,
             pointerEvents: "none",
           }}
         >
@@ -1770,7 +1787,7 @@ const aboutReveal = useReveal();
           </button>
         </nav>
 
-        {/* ── Full-screen expanding mega-menu (Rolls-Royce style) ── */}
+       
         <div
           className={`ss-megamenu ${menuOpen ? "is-open" : ""}`}
           role="dialog"
@@ -1903,327 +1920,73 @@ const aboutReveal = useReveal();
         </div>
 
         {/* ── HERO ── */}
-        <section
-          className="ss-hero-full"
-          style={{ backgroundImage: `url(${HERO_BG})` }}
-        >
-          <div className="ss-hero-scrim" />
-
-          <div className="ss-hero-wordmark" aria-hidden="true">
-            <span className="ss-hero-wordmark-text">SmartStruct</span>
+        <section className="ss-hero-full">
+          <div className="ss-hero-photo" aria-hidden="true">
+            <img src={HERO_BG} alt="" />
+          </div>
+          <div className="ss-hero-grade" aria-hidden="true" />
+          <div className="ss-hero-sheen" aria-hidden="true" />
+          <div className="ss-hero-orbs" aria-hidden="true">
+            <span style={{ "--x": "6%", "--s": "14px", "--t": "11s", "--d": "0s", "--b": "1.5px", "--o": 0.55, "--dx": "40px" }} />
+            <span style={{ "--x": "16%", "--s": "8px", "--t": "14s", "--d": "3s", "--b": "0px", "--o": 0.8, "--dx": "-20px" }} />
+            <span style={{ "--x": "27%", "--s": "22px", "--t": "16s", "--d": "6s", "--b": "3px", "--o": 0.45, "--dx": "30px" }} />
+            <span style={{ "--x": "38%", "--s": "10px", "--t": "12s", "--d": "1.5s", "--b": "0px", "--o": 0.8, "--dx": "-30px" }} />
+            <span style={{ "--x": "49%", "--s": "16px", "--t": "15s", "--d": "8s", "--b": "2px", "--o": 0.6, "--dx": "25px" }} />
+            <span style={{ "--x": "60%", "--s": "9px", "--t": "13s", "--d": "4s", "--b": "0px", "--o": 0.85, "--dx": "-15px" }} />
+            <span style={{ "--x": "71%", "--s": "26px", "--t": "18s", "--d": "2s", "--b": "4px", "--o": 0.4, "--dx": "35px" }} />
+            <span style={{ "--x": "82%", "--s": "12px", "--t": "12s", "--d": "7s", "--b": "0px", "--o": 0.75, "--dx": "-25px" }} />
+            <span style={{ "--x": "92%", "--s": "18px", "--t": "15s", "--d": "5s", "--b": "2px", "--o": 0.55, "--dx": "20px" }} />
           </div>
 
-          <div className="ss-hero-split">
-            <div className="ss-hero-copy-v2" key={heroSlide}>
-              <div className="ss-hero-accent-line">
-                <span />
-                <p className="ss-hero-eyebrow" style={{ marginBottom: 0 }}>
-                  {HERO_SLIDES[heroSlide].eyebrow}
-                </p>
-              </div>
-              <h1 className="ss-hero-title-pop">
-                {HERO_SLIDES[heroSlide].title}
+          <div className="ss-hero-inner">
+            <div className="ss-hero-copy-v3" key={heroSlide}>
+              <p className="ss-hero-eyebrow3">{HERO_SLIDES[heroSlide].eyebrow}</p>
+              <h1 className="ss-hero-title3">
+                <span className="ln">{HERO_SLIDES[heroSlide].lead}</span>
+                <span className="ln">
+                  <span className="ss-hero-accent3">{HERO_SLIDES[heroSlide].accent}</span>
+                </span>
               </h1>
-              <p className="ss-hero-subtitle-v2">
-                {HERO_SLIDES[heroSlide].subtitle}
-              </p>
-              <p className="ss-hero-copy-sub-v2">
-                {HERO_SLIDES[heroSlide].copy}
-              </p>
-              <div
-                className="ss-hero-cta-row"
-                style={{ justifyContent: "flex-start", marginTop: 0 }}
-              >
+              <p className="ss-hero-sub3">{HERO_SLIDES[heroSlide].subtitle}</p>
+              <p className="ss-hero-text3">{HERO_SLIDES[heroSlide].copy}</p>
+              <div className="ss-hero-cta3">
                 <a href="#contact" className="ss-btn ss-btn-solid">
                   Let's talk <ArrowUpRight size={14} />
                 </a>
-                <a
-                  href="#services"
-                  className="ss-btn ss-btn-ghost"
-                  style={{
-                    color: "#fff",
-                    borderColor: "rgba(255,255,255,0.4)",
-                  }}
-                >
+                <a href="#services" className="ss-btn ss-btn-glass">
                   View our work
                 </a>
               </div>
             </div>
 
-            <div className="ss-hero-graphic-wrap">
-              {HERO_SLIDES.map((slide, i) => (
-                <img
-                  key={slide.title}
-                  src={slide.graphic}
-                  alt={slide.title}
-                  className={`ss-hero-graphic ${i === heroSlide ? "is-active" : ""}`}
-                />
-              ))}
-            </div>
-          </div>
-
-          <div className="ss-hero-bottom-row">
-            <div className="ss-hero-dots">
+            <div className="ss-hero-cards">
               {HERO_SLIDES.map((slide, i) => (
                 <button
-                  key={slide.title}
-                  className={`ss-hero-dot ${i === heroSlide ? "is-active" : ""}`}
+                  key={slide.card}
+                  type="button"
+                  className={`ss-hero-card ${i === heroSlide ? "is-active" : ""}`}
                   onClick={() => setHeroSlide(i)}
-                  aria-label={`Show ${slide.title}`}
-                />
-              ))}
-            </div>
-
-            <div className="ss-hero-thumbs">
-              {HERO_SLIDES.map((slide, i) => (
-                <button
-                  key={slide.title}
-                  className={`ss-hero-thumb ${i === heroSlide ? "is-active" : ""}`}
-                  onClick={() => setHeroSlide(i)}
-                  aria-label={`Show ${slide.title}`}
+                  aria-label={`Show ${slide.card}`}
+                  aria-pressed={i === heroSlide}
                 >
-                  <img src={slide.graphic} alt={slide.title} />
+                  <div className="ss-hero-card-art">
+                    <img src={slide.graphic} alt="" />
+                  </div>
+                  <h3 className="ss-hero-card-title">{slide.card}</h3>
+                  <p className="ss-hero-card-text">{slide.cardCopy}</p>
+                  <span className="ss-hero-card-bar" aria-hidden="true">
+                    {i === heroSlide && <i key={heroSlide} />}
+                  </span>
                 </button>
               ))}
             </div>
-
-            <div className="ss-hero-nav-arrows">
-              <button
-                className="ss-hero-arrow-btn"
-                onClick={prevHeroSlide}
-                aria-label="Previous slide"
-              >
-                <ArrowLeft size={24} />
-              </button>
-              <button
-                className="ss-hero-arrow-btn"
-                onClick={nextHeroSlide}
-                aria-label="Next slide"
-              >
-                <ArrowUpRight
-                  size={16}
-                  style={{ transform: "rotate(45deg)" }}
-                />
-              </button>
-            </div>
           </div>
-
-          <a
-            href="#intro"
-            className="ss-scroll-hint ss-hide-mobile"
-            style={{
-              position: "absolute",
-              left: "50%",
-              top: "1.5rem",
-              transform: "translateX(-50%)",
-              zIndex: 6,
-              color: "#fff",
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              gap: "0.35rem",
-              textDecoration: "none",
-            }}
-          >
-            <span
-              style={{
-                fontFamily: FONTS.mono,
-                fontSize: "0.5625rem",
-                letterSpacing: "0.14em",
-                textTransform: "uppercase",
-                color: "rgba(255,255,255,0.7)",
-              }}
-            >
-              Scroll
-            </span>
-            <ArrowDown size={16} />
-          </a>
         </section>
-          <Marquee />
-       <SadcMapFilter />
+        <Marquee />
+        <SadcMapFilter />
 
         {/* ── SERVICES SLIDER ── */}
-        <section
-          id="services"
-          style={{
-            position: "relative",
-            marginTop: "-6rem",
-            padding: "5rem 0 7rem",
-            background: "#ffffff00",
-            color: "#fff",
-            zIndex: 2,
-          }}
-        >
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              flexDirection: "column",
-              marginBottom: "3rem",
-              padding: "0 1.5rem",
-              gap: "0.6rem",
-              textAlign: "center",
-            }}
-          >
-            <span
-              style={{
-                fontFamily: FONTS.display,
-                fontWeight: 700,
-                fontSize: "1.5rem",
-                textTransform: "uppercase",
-                color: "#000000",
-              }}
-            >
-              Our Services
-            </span>
-            <span
-              className="ss-eyebrow"
-              style={{ margin: 0, justifyContent: "center" }}
-            >
-              SS-01 → SS-05
-            </span>
-          </div>
-
-          <div
-            ref={sliderRef}
-            className="ss-slider"
-            style={{ padding: "0 1.5rem 1rem", gap: "1.25rem", cursor: "grab" }}
-            onPointerDown={slider.onPointerDown}
-            onPointerMove={slider.onPointerMove}
-            onPointerUp={slider.onPointerUp}
-            onPointerLeave={slider.onPointerLeave}
-          >
-            {SERVICES.map((svc) => {
-              const Icon = svc.icon;
-              return (
-                <div
-                  key={svc.code}
-                  className="ss-card"
-                  onClick={() => openCategory(svc.category)}
-                >
-                 <TiltCard
-  className="ss-card-inner"
-  style={{
-    position: "relative",
-    border: `1px solid ${COLORS.inkLine}`,
-    borderRadius: "2px",
-    display: "flex",
-    flexDirection: "column",
-    background: COLORS.inkElevated,
-    height: "23rem",
-    overflow: "hidden",   
-  }}
-  onClick={() => openCategory(svc.category)}
->
-                    <div
-                      className="ss-media-box"
-                      style={{
-                        aspectRatio: "16 / 9",
-                        borderRadius: 0,
-                        flexShrink: 0,
-                      }}
-                    >
-                      {svc.image ? (
-                        <img src={svc.image} alt={svc.name} />
-                      ) : (
-                        <div
-                          style={{
-                            position: "absolute",
-                            inset: 0,
-                            display: "grid",
-                            placeItems: "center",
-                          }}
-                        >
-                          <Icon
-                            size={32}
-                            strokeWidth={1.4}
-                            color={COLORS.cyanDim}
-                          />
-                        </div>
-                      )}
-                    </div>
-
-                    <div
-                      style={{
-                        padding: "1.5rem",
-                        display: "flex",
-                        flexDirection: "column",
-                        justifyContent: "space-between",
-                        flex: 1,
-                        minHeight: 0,
-                      }}
-                    >
-                      <div>
-                        <div
-                          style={{
-                            display: "flex",
-                            alignItems: "center",
-                            justifyContent: "space-between",
-                          }}
-                        >
-                          <span className="ss-eyebrow" style={{ margin: 0 }}>
-                            {svc.code}
-                          </span>
-                          <Icon
-                            size={20}
-                            strokeWidth={1.6}
-                            color={COLORS.cyan}
-                          />
-                        </div>
-                        <h3
-                          style={{
-                            fontFamily: FONTS.display,
-                            fontWeight: 600,
-                            fontSize: "1.375rem",
-                            lineHeight: 1.15,
-                            textTransform: "uppercase",
-                            color: "#ee6103",
-                            margin: "1.25rem 0 0.75rem",
-                          }}
-                        >
-                          {svc.name}
-                        </h3>
-                        <p
-                          style={{
-                            fontFamily: FONTS.body,
-                            fontSize: "0.8125rem",
-                            lineHeight: 1.6,
-                            color: "rgb(0, 48, 3)",
-                            margin: 0,
-                          }}
-                        >
-                          {svc.blurb}
-                        </p>
-                      </div>
-                      <div
-  style={{
-    display: "flex",
-    alignItems: "center",
-    gap: "0.4rem",
-    fontFamily: FONTS.mono,
-    fontSize: "0.6875rem",
-    letterSpacing: "0.06em",
-    textTransform: "uppercase",
-    color: COLORS.cyanDim,   
-    fontWeight: 600,
-    marginTop: "1rem",
-  }}
->
-  View details
-  <ArrowUpRight size={13} className="ss-card-arrow" />
-</div>
-                    </div>
-                  </TiltCard>
-                </div>
-              );
-            })}
-            <div
-              style={{ flexShrink: 0, width: "1.5rem" }}
-              aria-hidden="true"
-            />
-          </div>
-        </section>
+        <ServicesShowcase onOpen={openCategory} />
 
         {/* ── CATEGORY STRIP ── */}
         <section style={{ padding: "6rem 1.5rem", background: COLORS.paper }}>
@@ -2312,7 +2075,7 @@ const aboutReveal = useReveal();
                 fontWeight: 700,
                 fontSize: "clamp(1.75rem, 4vw, 3rem)",
                 textTransform: "uppercase",
-                color: "#fff",
+                color: "#02421d",
                 margin: "0 auto",
                 maxWidth: "26ch",
               }}
@@ -2322,7 +2085,7 @@ const aboutReveal = useReveal();
             <p
               className="ss-body"
               style={{
-                color: "rgba(255,255,255,0.65)",
+                color: "rgba(0, 0, 0, 0.65)",
                 marginTop: "1rem",
                 marginLeft: "auto",
                 marginRight: "auto",
@@ -2372,14 +2135,13 @@ const aboutReveal = useReveal();
                   width: "11rem",
                   height: "auto",
                   flexShrink: 0,
-                  filter: "brightness(0) invert(1)",
                   opacity: 0.85,
                 }}
               />
               <p
                 className="ss-body"
                 style={{
-                  color: "rgba(255,255,255,0.65)",
+                  color: "rgb(1, 32, 11)",
                   maxWidth: "38ch",
                   margin: 0,
                 }}
@@ -2466,6 +2228,9 @@ const aboutReveal = useReveal();
             </div>
           </div>
         </section>
+
+        {/* ── PROJECTS ── */}
+        <ProjectsSection />
 
         {/* ── WHY SMARTSTRUCT ── */}
         <section
@@ -2590,8 +2355,7 @@ const aboutReveal = useReveal();
             textAlign: "center",
           }}
         >
-          <div className="ss-cta-blob" style={{ width: "20rem", height: "20rem", top: "-6rem", left: "-6rem", background: COLORS.cyan }} />
-<div className="ss-cta-blob" style={{ width: "22rem", height: "22rem", bottom: "-8rem", right: "-6rem", background: COLORS.amber }} />
+         
           <p className="ss-eyebrow" style={{ textAlign: "center" }}>
             SmartStruct
           </p>
@@ -2601,7 +2365,7 @@ const aboutReveal = useReveal();
               fontWeight: 700,
               fontSize: "clamp(2rem, 5vw, 3.5rem)",
               textTransform: "uppercase",
-              color: "#fff",
+              color: "#015521",
               margin: "0.5rem 0 1.25rem",
             }}
           >
@@ -2611,7 +2375,7 @@ const aboutReveal = useReveal();
             style={{
               fontFamily: FONTS.body,
               fontSize: "0.9375rem",
-              color: "rgba(255,255,255,0.65)",
+              color: "rgba(0, 0, 0, 0.65)",
               maxWidth: "40ch",
               margin: "0 auto 1rem",
               lineHeight: 1.7,
@@ -2634,7 +2398,7 @@ const aboutReveal = useReveal();
             <div className="ss-contact-card">
               <p className="ss-contact-label">Phone</p>
               <p className="ss-contact-value">
-                <a href="tel:+27735070260">+27 73 507 0260</a>
+                <p className="ss-contact-link">+27 73 507 0260</p>
               </p>
             </div>
             <div className="ss-contact-card">
